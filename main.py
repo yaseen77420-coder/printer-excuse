@@ -8,10 +8,12 @@ you need it most. Standard library only, no network, reads nothing.
 
 import os
 
+MAX_CHARS = 160  # the sealed scorer's limit for this bounty
+
 LINE = "The printer works fine all month, then dies the second the document says urgent \u2014 it can smell fear."
 
 assert "\n" not in LINE and LINE.strip(), "entry must be one non-blank line"
-assert 1 <= len(LINE) <= 160, "entry must be 1-160 characters"
+assert 1 <= len(LINE) <= MAX_CHARS, f"entry must be 1-{MAX_CHARS} characters"
 
 
 def main():
